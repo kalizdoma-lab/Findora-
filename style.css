@@ -1,0 +1,172 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #0d2038;
+}
+
+header h2 {
+    color: #38a5ff;
+    font-size: 25px;
+}
+
+header h2 span {
+    color: #ff9d24;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-weight: bold;
+}
+
+header button {
+    background: #1689ed;
+    color: white;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 15px 35px;
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    margin: auto;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #087de0, #38baff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ff9d24;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-top: 20px;
+    color: #38a5ff;
+    letter-spacing: 3px;
+}
+
+.hero h3 {
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+.hero p {
+    color: #aabbd0;
+    margin-top: 12px;
+}
+
+.search-box {
+    display: flex;
+    max-width: 650px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 14px;
+    font-size: 15px;
+}
+
+.search-box button {
+    background: #1689ed;
+    color: white;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.categories button {
+    background: #142c49;
+    color: #d7eaff;
+    border: 1px solid #24517d;
+}
+
+.categories button:active {
+    background: #1689ed;
+}
+
+.results-section {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.results-section h2 {
+    margin-bottom: 20px;
+    color: #38a5ff;
+}
+
+#resultsContainer {
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    background: #0d2038;
+    padding: 30px 15px;
+    margin-top: 50px;
+}
+
+footer h3 {
+    color: #38a5ff;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #aabbd0;
+    margin: 8px;
+}
+
+@media (max-width: 500px) {
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .search-box input {
+        font-size: 13px;
+    }
+
+    .categories button {
+        padding: 10px 12px;
+    }
+}

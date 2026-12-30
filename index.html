@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINDORA - Discover Everything</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>FINDORA<span>.</span></h2>
+    <button>Sign In</button>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="logo">F▶</div>
+
+        <h1>FINDORA</h1>
+        <h3>Discover Everything</h3>
+        <p>One Platform. Endless Discoveries.</p>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+            placeholder="Search anything...">
+            <button onclick="searchNow()">Search</button>
+        </div>
+
+        <div class="categories">
+            <button onclick="filterCategory('All')">All</button>
+            <button onclick="filterCategory('Websites')">Websites</button>
+            <button onclick="filterCategory('Videos')">Videos</button>
+            <button onclick="filterCategory('Music')">Music</button>
+            <button onclick="filterCategory('Images')">Images</button>
+            <button onclick="filterCategory('Products')">Products</button>
+            <button onclick="filterCategory('News')">News</button>
+            <button onclick="filterCategory('Downloads')">Downloads</button>
+        </div>
+    </section>
+
+    <section class="results-section">
+        <h2 id="resultsHeading">Explore FINDORA</h2>
+        <div id="resultsContainer">
+            <p>Start searching and discover something new.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <h3>FINDORA</h3>
+    <p>One Platform. Endless Discoveries.</p>
+    <p>© 2026 FINDORA</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
