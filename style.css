@@ -6,167 +6,606 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #071426;
-    color: white;
-    min-height: 100vh;
+    background: #f5f8ff;
+    color: #172033;
 }
 
 header {
+    background: white;
+    padding: 18px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px;
-    background: #0d2038;
+    box-shadow: 0 2px 10px #00000010;
 }
 
-header h2 {
-    color: #38a5ff;
-    font-size: 25px;
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #1455d9;
 }
 
-header h2 span {
-    color: #ff9d24;
+.logo span {
+    color: #16a085;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
 }
 
 button {
-    cursor: pointer;
+    background: #1455d9;
+    color: white;
     border: none;
-    border-radius: 8px;
-    padding: 12px 18px;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
     font-weight: bold;
 }
 
-header button {
-    background: #1689ed;
-    color: white;
+button:hover {
+    background: #0b3fa9;
+}
+
+.register-btn {
+    background: #16a085;
 }
 
 .hero {
     text-align: center;
-    padding: 65px 15px 35px;
-}
-
-.logo {
-    width: 75px;
-    height: 75px;
-    margin: auto;
-    border-radius: 20px;
-    background: linear-gradient(135deg, #087de0, #38baff);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    font-weight: bold;
-}
-
-.logo span {
-    color: #ff9d24;
+    padding: 100px 20px 70px;
 }
 
 .hero h1 {
-    font-size: 42px;
-    margin-top: 20px;
-    color: #38a5ff;
-    letter-spacing: 3px;
-}
-
-.hero h3 {
-    font-size: 22px;
-    margin-top: 10px;
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: #1455d9;
 }
 
 .hero p {
-    color: #aabbd0;
-    margin-top: 12px;
+    font-size: 19px;
+    margin-bottom: 30px;
 }
 
 .search-box {
     display: flex;
     max-width: 650px;
-    margin: 30px auto;
+    margin: auto;
     background: white;
-    border-radius: 10px;
-    padding: 5px;
+    padding: 8px;
+    border-radius: 50px;
+    box-shadow: 0 4px 20px #00000012;
 }
 
 .search-box input {
     flex: 1;
-    min-width: 0;
     border: none;
     outline: none;
-    padding: 14px;
-    font-size: 15px;
+    padding: 15px;
+    font-size: 16px;
+    min-width: 0;
 }
 
 .search-box button {
-    background: #1689ed;
-    color: white;
+    border-radius: 30px;
 }
 
 .categories {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 25px;
+    margin-top: 30px;
 }
 
-.categories button {
-    background: #142c49;
-    color: #d7eaff;
-    border: 1px solid #24517d;
+.categories span {
+    display: inline-block;
+    background: white;
+    padding: 12px 20px;
+    border-radius: 20px;
+    margin: 5px;
+    color: #1455d9;
 }
 
-.categories button:active {
-    background: #1689ed;
+.features {
+    padding: 50px 7%;
+    text-align: center;
 }
 
-.results-section {
-    max-width: 850px;
-    margin: 25px auto;
-    padding: 20px;
+.features h2 {
+    margin-bottom: 30px;
+    font-size: 30px;
 }
 
-.results-section h2 {
-    margin-bottom: 20px;
-    color: #38a5ff;
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
-#resultsContainer {
+.card {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #0000000d;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: #1455d9;
+}
+
+.card p {
     line-height: 1.6;
+}
+
+.upload-section {
+    text-align: center;
+    padding: 60px 20px;
+    background: #e8f0ff;
+}
+
+.upload-section h2 {
+    margin-bottom: 15px;
+}
+
+.upload-section p {
+    margin-bottom: 20px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000000aa;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 1000;
+}
+
+.form-box {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px;
+    border-radius: 15px;
+    position: relative;
+    text-align: center;
+}
+
+.form-box h2 {
+    color: #1455d9;
+    margin-bottom: 12px;
+}
+
+.form-box p {
+    margin: 15px 0;
+    line-height: 1.5;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 14px;
+    margin: 9px 0;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.form-box form button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.form-box a {
+    color: #1455d9;
+    text-decoration: none;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: transparent;
+    color: #333;
+    font-size: 25px;
+    padding: 5px 10px;
 }
 
 footer {
     text-align: center;
-    background: #0d2038;
-    padding: 30px 15px;
-    margin-top: 50px;
+    padding: 35px;
+    background: #14213d;
+    color: white;
+    line-height: 2;
 }
 
-footer h3 {
-    color: #38a5ff;
-    margin-bottom: 10px;
-}
+@media (max-width: 750px) {
 
-footer p {
-    color: #aabbd0;
-    margin: 8px;
-}
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
 
-@media (max-width: 500px) {
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding-top: 65px;
+    }
+
     .hero h1 {
         font-size: 34px;
     }
 
-    .search-box {
-        width: 100%;
+    .cards {
+        grid-template-columns: 1fr;
     }
 
-    .search-box input {
+    .search-box {
+        border-radius: 12px;
+    }
+
+}
+/* FINDORA OFFICIAL LOGO */
+
+.logo img {
+    width: 150px;
+    height: 100px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Mobile logo adjustment */
+
+@media (max-width: 750px) {
+    .logo img {
+        width: 120px;
+        height: 80px;
+    }
+}
+/* FINDORA NAVIGATION BAR UPGRADE */
+
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 12px 5%;
+    gap: 12px;
+}
+
+.logo img {
+    width: 110px;
+    height: 75px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+nav button {
+    padding: 10px 16px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    nav {
+        width: 100%;
+        gap: 8px;
+    }
+
+    nav a {
         font-size: 13px;
     }
 
-    .categories button {
+    nav button {
         padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+/* FINDORA NAVIGATION BAR UPGRADE */
+
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 12px 5%;
+    gap: 12px;
+}
+
+.logo img {
+    width: 110px;
+    height: 75px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+nav button {
+    padding: 10px 16px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    nav {
+        width: 100%;
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    nav button {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}  /* FINDORA NAVIGATION BAR UPGRADE */
+
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 12px 5%;
+    gap: 12px;
+}
+
+.logo img {
+    width: 110px;
+    height: 75px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+nav button {
+    padding: 10px 16px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    nav {
+        width: 100%;
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    nav button {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+/* FINDORA NAVIGATION BAR UPGRADE */
+
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 12px 5%;
+    gap: 12px;
+}
+
+.logo img {
+    width: 110px;
+    height: 75px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+nav button {
+    padding: 10px 16px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    nav {
+        width: 100%;
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    nav button {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+/* FINDORA NAVIGATION FINAL DESIGN */
+
+header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 15px !important;
+    gap: 15px !important;
+}
+
+.logo img {
+    width: 110px !important;
+    height: 75px !important;
+}
+
+nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+nav a {
+    color: #1455d9 !important;
+    text-decoration: none !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+}
+
+nav button {
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    border-radius: 8px !important;
+}
+
+nav .register-btn {
+    background: #16a085 !important;
+}
+/* FINDORA MOBILE NAVIGATION */
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 12px;
+}
+
+header .logo img {
+    width: 170px;
+    max-width: 45vw;
+    height: auto;
+    display: block;
+    margin: auto;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+header nav a {
+    text-decoration: none;
+    color: #123c91;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+header nav button {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+header nav .register-btn {
+    background: #159f86;
+    color: white;
+}
+
+header nav button:not(.register-btn) {
+    background: #1755d1;
+    color: white;
+}
+
+@media (max-width: 480px) {
+    header nav {
+        gap: 10px;
+    }
+
+    header nav a {
+        font-size: 14px;
     }
 }

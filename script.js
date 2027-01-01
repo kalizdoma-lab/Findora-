@@ -1,155 +1,180 @@
-const database = [
-{
-title: "Google",
-description: "Search for information and websites.",
-category: "Websites",
-link: "https://www.google.com",
-keywords: "search internet information"
-},
-{
-title: "Wikipedia",
-description: "Explore knowledge and education.",
-category: "Websites",
-link: "https://www.wikipedia.org",
-keywords: "education history science"
-},
-{
-title: "YouTube",
-description: "Watch videos and entertainment.",
-category: "Videos",
-link: "https://www.youtube.com",
-keywords: "movies tutorials entertainment"
-},
-{
-title: "Spotify",
-description: "Listen to music and podcasts.",
-category: "Music",
-link: "https://www.spotify.com",
-keywords: "songs audio podcasts"
-},
-{
-title: "Unsplash",
-description: "Discover beautiful photographs.",
-category: "Images",
-link: "https://unsplash.com",
-keywords: "pictures photography photos"
-},
-{
-title: "Amazon",
-description: "Explore products and shopping.",
-category: "Products",
-link: "https://www.amazon.com",
-keywords: "shopping fashion electronics"
-},
-{
-title: "BBC News",
-description: "Read international news.",
-category: "News",
-link: "https://www.bbc.com/news",
-keywords: "world politics business"
-},
-{
-title: "Internet Archive",
-description: "Explore digital books and resources.",
-category: "Downloads",
-link: "https://archive.org",
-keywords: "books files documents"
-}
-];
+// FINDORA FORM MANAGEMENT
 
-let selectedCategory = "All";
-
-function searchNow() {
-const input = document.getElementById("searchInput");
-const query = input.value.toLowerCase().trim();
-
-const results = database.filter(function(item) {
-    const text = (
-        item.title + " " +
-        item.description + " " +
-        item.category + " " +
-        item.keywords
-    ).toLowerCase();
-
-    const matchesSearch = query === "" ||
-        text.includes(query);
-
-    const matchesCategory = selectedCategory === "All" ||
-        item.category === selectedCategory;
-
-    return matchesSearch && matchesCategory;
-});
-
-displayResults(results);
-
-}
-
-function filterCategory(category) {
-selectedCategory = category;
-searchNow();
-}
-
-function displayResults(results) {
-const container = document.getElementById("resultsContainer");
-const heading = document.getElementById("resultsHeading");
-
-if (!container || !heading) {
-    return;
-}
-
-container.innerHTML = "";
-heading.textContent = results.length + " Search Results";
-
-if (results.length === 0) {
-    container.textContent = "No results found. Try another search.";
-    return;
-}
-
-results.forEach(function(item) {
-    const card = document.createElement("div");
-    card.style.background = "#142c49";
-    card.style.padding = "18px";
-    card.style.marginBottom = "15px";
-    card.style.borderRadius = "10px";
-
-    const title = document.createElement("h3");
-    title.textContent = item.title;
-    title.style.color = "#38a5ff";
-
-    const description = document.createElement("p");
-    description.textContent = item.description;
-
-    const category = document.createElement("p");
-    category.textContent = "Category: " + item.category;
-
-    const link = document.createElement("a");
-    link.textContent = "Visit Website →";
-    link.href = item.link;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.style.color = "#ff9d24";
-
-    card.appendChild(title);
-    card.appendChild(description);
-    card.appendChild(category);
-    card.appendChild(link);
-
-    container.appendChild(card);
-});
-
-}
-
-document.addEventListener("DOMContentLoaded", function() {
-const input = document.getElementById("searchInput");
-
-if (input) {
-    input.addEventListener("keydown", function(event) {
-        if (event.key === "Enter") {
-            searchNow();
-        }
+function closeForms() {
+    document.querySelectorAll(".modal").forEach(modal => {
+        modal.style.display = "none";
     });
 }
 
-displayResults(database);
+function showForm(type) {
+    closeForms();
+
+    const modal = document.getElementById(type + "Modal");
+
+    if (modal) {
+        modal.style.display = "flex";
+    }
+}
+
+
+// SEARCH FUNCTION
+
+function searchWeb() {
+
+    const query = document.getElementById("searchInput").value.trim();
+
+    if (!query) {
+        alert("Please enter something to search.");
+        return;
+    }
+
+    const url = "https://www.google.com/search?q=" +
+        encodeURIComponent(query);
+
+    window.open(url, "_blank");
+}
+
+
+// REGISTRATION FORM
+
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("fullName").value.trim();
+
+    const email = document.getElementById("registerEmail").value.trim();
+
+    const password = document.getElementById("registerPassword").value;
+
+    const confirm = document.getElementById("confirmPassword").value;
+
+    if (password !== confirm) {
+        alert("Your passwords do not match.");
+        return;
+    }
+
+    alert("Registration interface is working! Connect Firebase to create your real account.");
+
+    closeForms();
 
 });
+
+
+// LOGIN FORM
+
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("Login interface is working! Firebase authentication is needed for real sign-in.");
+
+});
+
+
+// FORGOT PASSWORD
+
+document.getElementById("forgotForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("Password reset interface is ready. Connect Firebase to send real reset emails.");
+
+});
+
+
+// CLOSE MODAL WHEN CLICKING OUTSIDE
+
+document.querySelectorAll(".modal").forEach(modal => {
+
+    modal.addEventListener("click", function(event) {
+
+        if (event.target === modal) {
+            closeForms();
+        }
+
+    });
+
+});
+const emailInput = document.getElementById("email");
+
+emailInput.addEventListener("input", function () {
+    const email = emailInput.value.trim();
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (email === "") {
+        emailInput.style.border = "2px solid #ccc";
+    } 
+    else if (emailPattern.test(email)) {
+        emailInput.style.border = "2px solid green";
+    } 
+    else {
+        emailInput.style.border = "2px solid red";
+    }
+});// FINDORA EMAIL VALIDATION
+
+const emailFields = ["registerEmail", "loginEmail", "forgotEmail"];
+
+emailFields.forEach(function(id) {
+
+    const emailInput = document.getElementById(id);
+
+    if (emailInput) {
+
+        emailInput.addEventListener("input", function() {
+
+            const email = emailInput.value.trim();
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email === "") {
+                emailInput.style.border = "2px solid #ccc";
+            }
+            else if (emailPattern.test(email)) {
+                emailInput.style.border = "2px solid green";
+            }
+            else {
+                emailInput.style.border = "2px solid red";
+            }
+
+        });
+
+    }
+
+});
+// FINDORA REGISTRATION EMAIL VALIDATION
+
+function setupEmailValidation() {
+
+    const email = document.getElementById("registerEmail");
+
+    if (!email) {
+        console.log("Registration email field not found");
+        return;
+    }
+
+    email.addEventListener("input", function () {
+
+        const value = email.value.trim();
+
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (value === "") {
+            email.style.border = "2px solid #ccc";
+        } 
+        else if (pattern.test(value)) {
+            email.style.border = "2px solid green";
+        } 
+        else {
+            email.style.border = "2px solid red";
+        }
+
+    });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupEmailValidation);
+} else {
+    setupEmailValidation();
+}

@@ -1,58 +1,256 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FINDORA - Discover Everything</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>FINDORA - Discover Everything</title>
 
+<link rel="stylesheet" href="style.css">
+
+</head><body><!-- HEADER -->
 <header>
-    <h2>FINDORA<span>.</span></h2>
-    <button>Sign In</button>
+
+    <div class="logo">
+        <img src="findora-logo.png" alt="FINDORA Logo">
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#discover">Discover</a>
+        <a href="#upload">Upload</a>
+
+        <button onclick="showForm('login')">
+            Sign In
+        </button>
+
+        <button class="register-btn" onclick="showForm('register')">
+            Register
+        </button>
+    </nav>
+
 </header>
 
-<main>
-    <section class="hero">
-        <div class="logo">F▶</div>
+<!-- MAIN CONTENT -->
+<main id="home">
 
-        <h1>FINDORA</h1>
-        <h3>Discover Everything</h3>
+    <!-- SEARCH SECTION -->
+    <section class="hero">
+
+        <h1>Discover Everything.</h1>
+
         <p>One Platform. Endless Discoveries.</p>
 
         <div class="search-box">
-            <input type="text" id="searchInput"
-            placeholder="Search anything...">
-            <button onclick="searchNow()">Search</button>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search anything..."
+            >
+
+            <button onclick="searchWeb()">
+                Search
+            </button>
+
         </div>
 
         <div class="categories">
-            <button onclick="filterCategory('All')">All</button>
-            <button onclick="filterCategory('Websites')">Websites</button>
-            <button onclick="filterCategory('Videos')">Videos</button>
-            <button onclick="filterCategory('Music')">Music</button>
-            <button onclick="filterCategory('Images')">Images</button>
-            <button onclick="filterCategory('Products')">Products</button>
-            <button onclick="filterCategory('News')">News</button>
-            <button onclick="filterCategory('Downloads')">Downloads</button>
+            <span>Videos</span>
+            <span>Music</span>
+            <span>Images</span>
+            <span>Documents</span>
+            <span>Websites</span>
         </div>
+
     </section>
 
-    <section class="results-section">
-        <h2 id="resultsHeading">Explore FINDORA</h2>
-        <div id="resultsContainer">
-            <p>Start searching and discover something new.</p>
+    <!-- DISCOVER SECTION -->
+    <section class="features" id="discover">
+
+        <h2>Explore FINDORA</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🔍 Discover</h3>
+                <p>Find information and explore the internet.</p>
+            </div>
+
+            <div class="card">
+                <h3>📁 Upload</h3>
+                <p>Share content you own or have permission to distribute.</p>
+            </div>
+
+            <div class="card">
+                <h3>⬇ Download</h3>
+                <p>Access permitted downloadable resources.</p>
+            </div>
+
         </div>
+
     </section>
+
+    <!-- UPLOAD SECTION -->
+    <section class="upload-section" id="upload">
+
+        <h2>Share Your Content</h2>
+
+        <p>
+            Upload content you own or have permission to share.
+        </p>
+
+        <button onclick="showForm('login')">
+            Sign In to Continue
+        </button>
+
+    </section>
+
 </main>
 
+<!-- LOGIN FORM -->
+<div class="modal" id="loginModal">
+
+    <div class="form-box">
+
+        <button class="close" onclick="closeForms()">×</button>
+
+        <h2>Welcome Back</h2>
+
+        <p>Sign in to your FINDORA account.</p>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Email address"
+                required
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">Sign In</button>
+
+        </form>
+
+        <p>
+            <a href="#" onclick="showForm('forgot'); return false;">
+                Forgot your password?
+            </a>
+        </p>
+
+        <p>
+            Don't have an account?
+            <a href="#" onclick="showForm('register'); return false;">
+                Register
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+<!-- REGISTRATION FORM -->
+<div class="modal" id="registerModal">
+
+    <div class="form-box">
+
+        <button class="close" onclick="closeForms()">×</button>
+
+        <h2>Create Account</h2>
+
+        <p>Join FINDORA today.</p>
+
+        <form id="registerForm">
+
+            <input
+                type="text"
+                id="fullName"
+                placeholder="Full name"
+                required
+            >
+
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="Email address"
+                required
+            >
+
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Create password"
+                minlength="8"
+                required
+            >
+
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm password"
+                minlength="8"
+                required
+            >
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p>
+            Already registered?
+            <a href="#" onclick="showForm('login'); return false;">
+                Sign In
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+<!-- FORGOT PASSWORD FORM -->
+<div class="modal" id="forgotModal">
+
+    <div class="form-box">
+
+        <button class="close" onclick="closeForms()">×</button>
+
+        <h2>Reset Password</h2>
+
+        <p>Enter your email address to request a password reset.</p>
+
+        <form id="forgotForm">
+
+            <input
+                type="email"
+                id="forgotEmail"
+                placeholder="Your email address"
+                required
+            >
+
+            <button type="submit">Request Reset</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
 <footer>
+
     <h3>FINDORA</h3>
+
     <p>One Platform. Endless Discoveries.</p>
-    <p>© 2026 FINDORA</p>
+
+    <p>© 2027 FINDORA. All rights reserved.</p>
+
 </footer>
 
+<!-- JAVASCRIPT -->
 <script src="script.js"></script>
+
 </body>
 </html>
