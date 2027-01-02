@@ -1,3 +1,17 @@
+// FINDORA FIREBASE CONNECTION
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDGqUqYj-wdcz8OsiAszw67RhnMqSdDZs4",
+    authDomain: "findora-9e2dd.firebaseapp.com",
+    projectId: "findora-9e2dd",
+    storageBucket: "findora-9e2dd.firebasestorage.app",
+    messagingSenderId: "79303140830",
+    appId: "1:79303140830:web:e2f81bb77cebad456e694f"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
 // FINDORA FORM MANAGEMENT
 
 function closeForms() {
@@ -178,3 +192,4 @@ if (document.readyState === "loading") {
 } else {
     setupEmailValidation();
 }
+
