@@ -51,48 +51,132 @@ function searchWeb() {
 
 // REGISTRATION FORM
 
-document.getElementById("registerForm").addEventListener("submit", function(event) {
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
 
-    event.preventDefault();
+event.preventDefault();
 
-    const name = document.getElementById("fullName").value.trim();
+const name = document.getElementById("fullName").value.trim();
+const email = document.getElementById("registerEmail").value.trim();
+const password = document.getElementById("registerPassword").value;
+const confirm = document.getElementById("confirmPassword").value;
 
-    const email = document.getElementById("registerEmail").value.trim();
+if (password !== confirm) {
+    alert("Your passwords do not match.");
+    return;
+}
 
-    const password = document.getElementById("registerPassword").value;
+try {
+    const userCredential = await auth.createUserWithEmailAndPassword(email, password);
 
-    const confirm = document.getElementById("confirmPassword").value;
-
-    if (password !== confirm) {
-        alert("Your passwords do not match.");
-        return;
-    }
-
-    alert("Registration interface is working! Connect Firebase to create your real account.");
+    await userCredential.user.updateProfile({
+        displayName: name
+    });
+  
+await userCredential.user.sendEmailVerification();
+  
+    alert("Your account has been created! Please check your email and click the verification link.");
 
     closeForms();
 
+} catch (error) {
+    alert(error.message);
+}
+
 });
 
+// ========================================
+// FINDORA COMPLETE LOGIN SYSTEM
+// ========================================
 
-// LOGIN FORM
-
-document.getElementById("loginForm").addEventListener("submit", function(event) {
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    alert("Login interface is working! Firebase authentication is needed for real sign-in.");
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const loginButton = this.querySelector('button[type="submit"]');
+
+    try {
+
+        if (loginButton) loginButton.disabled = true;
+
+        // FIREBASE LOGIN
+        const result = await auth.signInWithEmailAndPassword(
+            email,
+            password
+        );
+
+        const user = result.user;
+
+        // CLOSE LOGIN FORM
+        closeForms();
+
+        // OPEN FINDORA PROFILE
+        const profile = document.getElementById("profileSection");
+
+        if (!profile) {
+            throw new Error("FINDORA profile section was not found in HTML.");
+        }
+
+        profile.style.display = "block";
+        profile.style.visibility = "visible";
+
+        // DISPLAY USER INFORMATION
+        document.getElementById("profileName").textContent =
+            user.displayName || "FINDORA User";
+
+        document.getElementById("profileEmail").textContent =
+            user.email || "";
+
+        document.getElementById("accountName").textContent =
+            user.displayName || "FINDORA User";
+
+        document.getElementById("accountEmail").textContent =
+            user.email || "";
+
+        // DISPLAY PROFILE IMAGE
+        document.getElementById("profileImage").src =
+            user.photoURL || "https://via.placeholder.com/120";
+
+        alert("Welcome back to FINDORA! Login successful.");
+
+        // SCROLL TO PROFILE
+        profile.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        alert("Login error: " + error.message);
+
+    } finally {
+
+        if (loginButton) loginButton.disabled = false;
+
+    }
 
 });
 
 
 // FORGOT PASSWORD
 
-document.getElementById("forgotForm").addEventListener("submit", function(event) {
+document.getElementById("forgotForm").addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    alert("Password reset interface is ready. Connect Firebase to send real reset emails.");
+    const email = document.getElementById("forgotEmail").value.trim();
+
+    try {
+        await auth.sendPasswordResetEmail(email);
+
+        alert("Password reset link sent! Check your email.");
+
+        closeForms();
+
+    } catch (error) {
+        alert(error.message);
+    }
 
 });
 
@@ -192,4 +276,128 @@ if (document.readyState === "loading") {
 } else {
     setupEmailValidation();
 }
+// =====================================
+// FINDORA PROFILE SYSTEM
+// FIREBASE AUTHENTICATION ONLY
+// =====================================
+
+function displayFindoraProfile(user) {
+
+    if (!user) return;
+
+    document.getElementById("accountMenuBtn").style.display = "block";
+
+    document.getElementById("profileName").textContent =
+        user.displayName || "FINDORA User";
+
+    document.getElementById("profileEmail").textContent =
+        user.email || "";
+
+    document.getElementById("accountName").textContent =
+        user.displayName || "FINDORA User";
+
+    document.getElementById("accountEmail").textContent =
+        user.email || "";
+
+    document.getElementById("profileImage").src =
+        user.photoURL || "https://via.placeholder.com/120";
+}
+
+
+// AUTOMATIC PROFILE DISPLAY
+
+auth.onAuthStateChanged(function(user) {
+
+    if (user) {
+
+        displayFindoraProfile(user);
+
+    } else {
+
+        document.getElementById("profileSection").style.display = "none";
+
+    }
+
+});
+
+// EDIT PROFILE
+
+document.getElementById("editProfileBtn")
+.addEventListener("click", async function() {
+
+    const user = auth.currentUser;
+
+    if (!user) {
+        alert("Please sign in first.");
+        return;
+    }
+
+    const newName = prompt(
+        "Enter your new full name:",
+        user.displayName || ""
+    );
+
+    if (newName === null || newName.trim() === "") return;
+
+    try {
+
+        await user.updateProfile({
+            displayName: newName.trim()
+        });
+
+        document.getElementById("profileName").textContent = newName.trim();
+        document.getElementById("accountName").textContent = newName.trim();
+
+        alert("Profile updated successfully!");
+
+    } catch (error) {
+
+        alert("Update failed: " + error.message);
+
+    }
+
+});
+
+
+// ACCOUNT SETTINGS
+
+document.getElementById("settingsBtn")
+.addEventListener("click", function() {
+
+    alert("FINDORA settings coming soon!");
+
+});
+
+
+// FINDORA SIGN OUT
+
+console.log("FINDORA SIGN OUT CODE LOADED");
+document.getElementById("signOutBtn")
+.addEventListener("click", async function() {
+
+    const confirmLogout = confirm("Are you sure you want to sign out?");
+
+    if (!confirmLogout) return;
+
+    try {
+
+        await auth.signOut();
+
+        closeFindoraProfile();
+
+        document.getElementById("accountMenuBtn").style.display = "none";
+
+        document.getElementById("signInNavBtn").style.display = "inline-block";
+
+        document.getElementById("registerNavBtn").style.display = "inline-block";
+
+        alert("You have signed out successfully!");
+
+    } catch (error) {
+
+        alert("Sign out failed: " + error.message);
+
+    }
+
+});
 
